@@ -5,6 +5,8 @@ public class Product {
     private String name;
     private double price;
     private int quantity;
+    private boolean available;
+
 
     public Product(String name, double price, int quantity) {
         this.id = nextId++;
@@ -23,6 +25,17 @@ public class Product {
 
     public String getName() {
         return name;
+    }
+
+    public double getPrice(){
+        return price;
+    }
+
+    public int getQuantity(){
+        return quantity;
+    }
+    public boolean isAvailable(){
+        return available;
     }
 
     public void setName(String name) {
@@ -44,6 +57,36 @@ public class Product {
             throw new IllegalArgumentException("Количество не может быть меньше 0");
         }
         this.quantity = quantity;
+        updateAvailability();
     }
+    public void restock(int amount){
+        if(amount <= 0){
+            throw new IllegalArgumentException("Нельзя пополнить на ноль или на минус");
+        }
+        this.quantity += amount;
+        updateAvailability();
+    }
+    public void applyDiscount(double percent){
+        if(percent <= 0 || percent >= 100){
+            throw new IllegalArgumentException("Скидка должна быть больше 0 и меньше 100");
+        } else {
+            this.price = this.price * (1.0 - percent / 100.0);
+        }
+    }
+
+
+    public void updateAvailability(){
+        this.available = this.quantity > 0;
+    }
+    @Override
+    public String toString(){
+        return "Product{" +
+                "id =" + id +
+                ", name =" + name + "\n" +
+                ", price =" + price + "\n" +
+                ", quantity =" + quantity +
+                '}';
+    }
+
 }
 
