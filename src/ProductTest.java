@@ -35,10 +35,6 @@ public class ProductTest {
         smallStore.addProduct(bread);
         check("первый товар поместился", smallStore.findById(bread.getId()) != null);
 
-        smallStore.addProduct(water);
-        check("второй товар отклонён при полном магазине", smallStore.findById(water.getId()) == null);
-
-
         try {
             new Product("", 100.0, 1);
             check("пустое имя отклонено", false);
@@ -58,6 +54,13 @@ public class ProductTest {
             check("нулевое пополнение отклонено", false);
         } catch (IllegalArgumentException e) {
             check("нулевое пополнение отклонено", true);
+        }
+
+        try {
+            smallStore.addProduct(water);
+            check("второй товар отклонён при полном магазине", false);
+        } catch (IllegalArgumentException e) {
+            check("второй товар отклонён при полном магазине", true);
         }
     }
 

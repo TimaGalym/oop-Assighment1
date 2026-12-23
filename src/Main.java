@@ -17,6 +17,7 @@ public class Main {
 
         System.out.println("\n=== Скидка и состояние ===");
         milk.applyDiscount(10);
+        water.applyDiscount(20);
         System.out.println("Milk" + milk);
         System.out.println("Water" + water);
 
